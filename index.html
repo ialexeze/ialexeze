@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Alex Eze — Platform Engineer & Creator of Inrun</title>
-<meta name="description" content="Alex Eze is a Platform Engineer and creator of Inrun, a runtime that separates Kubernetes reconciliation behaviour from the infrastructure that executes it." />
+<meta name="description" content="Alex Eze is a Platform Engineer and creator of Inrun, which gives any kind the behaviour of an operator, built-in or yours, and of the intentd projects: jig, once, KOME, KEL and kubewright." />
 <link rel="icon" type="image/jpeg" href="images/profile.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -234,7 +234,7 @@
   }
 
   /* ── Inrun section ───────────────────────────────────── */
-  #inrun { background: var(--bg); }
+  #inrun, #projects { background: var(--bg); }
 
   .project-card {
     background: var(--violet-bg);
@@ -535,6 +535,7 @@
   <span class="nav-logo">aeze.inrun.dev</span>
   <ul class="nav-links">
     <li><a href="#inrun">Inrun</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -564,9 +565,9 @@
 
         <p class="hero-bio fade-in">
           I build infrastructure and platforms for Kubernetes-native teams —
-          and I'm building <strong>Inrun</strong>, a runtime that separates
-          Kubernetes reconciliation behaviour from the infrastructure that executes it.
-          Bring your intent and your logic; Inrun manages the reconciliation machinery.
+          and I'm building <strong>Inrun</strong>, which gives <strong>any kind</strong>
+          the behaviour of an operator, built-in or yours. A ConfigMap can own a Deployment;
+          an object can be checked before it is admitted. No controller to write.
         </p>
 
         <div class="hero-links fade-in">
@@ -585,32 +586,33 @@
     <p class="section-label fade-in">Open Source Project</p>
     <h2 class="section-title fade-in">Inrun</h2>
     <p class="section-desc fade-in">
-      A Kubernetes reconciliation runtime built around one idea: separate
-      application-specific behaviour from the infrastructure required to execute it.
+      Give <strong>any kind</strong> the behaviour of an operator, built-in or yours,
+      without writing a controller.
     </p>
 
     <div class="project-card fade-in">
       <div class="project-card-header">
-        <span class="project-badge">Open Source · <span data-repo="intentd/inrun">v0.1.0</span></span>
+        <span class="project-badge">Open Source · <span data-repo="intentd/inrun"></span></span>
       </div>
-      <h3>Separate reconciliation behaviour from operator infrastructure.</h3>
+      <h3>Give <strong>any kind</strong> the behaviour of an operator.</h3>
       <p>
-        Kubernetes already provides a battle-tested reconciliation model, but using it
-        traditionally means building and maintaining controllers, watches, queues, retries,
-        status handling, and cleanup around application-specific logic. That machinery is
-        often repeated even when the decision being made is completely different.
+        An operator gives a kind behaviour: when an object appears or changes, the right
+        things happen, and an object that is wrong never gets in. Kubernetes gives that to
+        its own kinds. For anything else it has meant a purpose-built controller, with its
+        watches, queues, retries, status handling and cleanup, maintained for as long as it runs.
       </p>
       <p>
-        Inrun makes the machinery reusable. Supply an intent and implement the decision
-        using declarative rules, a remote HTTP endpoint, or typed Go reconciliation.
-        Inrun prepares the request, executes the behaviour, applies permitted resources,
-        and manages the reconciliation lifecycle. The caller-facing intent can remain
-        separate from the internal CRD representation.
+        Inrun gives it to any kind. A ConfigMap labelled as an app can own a Deployment
+        built from its data; a Secret can own a custom resource; a Deployment can be
+        checked before it is admitted. Declare what should happen in a Blueprint, or answer
+        from a remote HTTP service or typed Go. Inrun applies the permitted resources and
+        runs the lifecycle. For your own kinds, callers can also send intents through a
+        gateway, kept separate from the CRD that stores them.
       </p>
       <div class="project-links">
         <a href="https://github.com/intentd/inrun" class="project-link" target="_blank" rel="noopener">github.com/intentd/inrun ↗</a>
         <span class="project-link">Apache 2.0</span>
-        <span class="project-link">Target release: v0.1.0</span>
+        <a href="https://inrun.dev" class="project-link" target="_blank" rel="noopener">inrun.dev ↗</a>
       </div>
     </div>
 
@@ -636,8 +638,8 @@
     <div class="capability-grid" style="margin-top: 2.5rem;">
       <div class="cap-card fade-in">
         <span class="cap-icon">⚡</span>
-        <div class="cap-title">Choose your reconciliation model</div>
-        <div class="cap-desc">Use declarative behaviour, a remote HTTP reconciler in your language of choice, or a typed Go reconciler. Keep application decisions separate from shared runtime machinery.</div>
+        <div class="cap-title">Any kind, built-in or yours</div>
+        <div class="cap-desc">Reconcile and admit ConfigMaps, Secrets, Deployments or your own CRDs, scoped by label selector and namespace. Declarative rules, a remote HTTP reconciler in any language, or typed Go.</div>
       </div>
       <div class="cap-card fade-in">
         <span class="cap-icon">🔒</span>
@@ -646,8 +648,8 @@
       </div>
       <div class="cap-card fade-in">
         <span class="cap-icon">📦</span>
-        <div class="cap-title">Intent and representation</div>
-        <div class="cap-desc">Keep caller-facing intent separate from CRD storage shape, with catalog-driven field mapping and schema migration support.</div>
+        <div class="cap-title">Intents and migration</div>
+        <div class="cap-desc">For your own kinds: callers send intents through a gateway, kept separate from the CRD's storage shape, and the schema can change under live data.</div>
       </div>
       <div class="cap-card fade-in">
         <span class="cap-icon">🧪</span>
@@ -655,8 +657,84 @@
         <div class="cap-desc">Package and distribute behaviour through OCI, with artifact metadata and verification as part of the development and delivery workflow.</div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── More open source ────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label fade-in">More Open Source</p>
+    <h2 class="section-title fade-in">Tools and libraries</h2>
+    <p class="section-desc fade-in">
+      Each stands on its own, under <a href="https://github.com/intentd" target="_blank" rel="noopener">intentd</a>:
+      tools you run first, then the Go libraries Inrun is built with.
+    </p>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Tool · jig <span data-repo="intentd/jig"></span></span>
+      </div>
+      <h3>A Kubernetes environment you develop in, and prove</h3>
+      <p>
+        <strong>jig</strong> declares a Kubernetes environment and the checks that prove
+        it correct, in one YAML file: services written as in Docker Compose, data
+        services from the operators production uses, Helm charts and manifests.
+        <strong><code>jig up</code></strong> stands it up to develop in, with its ports on localhost;
+        <strong><code>jig it</code></strong> stands it up on a throwaway cluster, checks it and tears it
+        down; CI runs the same file and always gets a report. It started inside Inrun,
+        which runs its end-to-end tests with it.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/jig" class="project-link" target="_blank" rel="noopener">github.com/intentd/jig ↗</a>
+        <span class="project-link">Go CLI and library</span>
+        <span class="project-link">Develop, test and CI on Kubernetes</span>
+      </div>
+    </div>
 
     <div class="project-card fade-in" style="margin-top: 2rem;">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Tool · once <span data-repo="intentd/once"></span></span>
+      </div>
+      <h3>Run it once, however many replicas start</h3>
+      <p>
+        Some work belongs to a release, not to each replica: a database migration,
+        seeding data, creating a bucket or a topic. <strong>once</strong> gives a
+        Deployment a step that runs once per release: every replica runs it on startup,
+        one does the work, the others wait for it, then they all start. It is an init
+        container and a Kubernetes Lease, so there is nothing to install and nothing
+        new to learn; a crashed or failed run is picked up by the next replica. It works
+        the same under Argo CD, Helm or plain kubectl, and jig proves it.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/once" class="project-link" target="_blank" rel="noopener">github.com/intentd/once ↗</a>
+        <span class="project-link">Go CLI</span>
+        <span class="project-link">Startup tasks, once per release</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in" style="margin-top: 2rem;">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Tool · KOME <span data-repo="intentd/kome"></span></span>
+      </div>
+      <h3>Kubernetes Object Migration Engine</h3>
+      <p>
+        <strong>KOME</strong> is Alembic for Kubernetes objects. Custom resources outlive
+        their schemas: a field gets renamed, a value becomes a structure, a kind moves.
+        KOME migrates the stored objects with <strong>up</strong>, undoes it with
+        <strong>down</strong>, and makes it final with <strong>clean</strong>, after rehearsing
+        every migration end to end in a throwaway cluster. The record lives on each
+        object, and a change another writer made is never overwritten.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/kome" class="project-link" target="_blank" rel="noopener">github.com/intentd/kome ↗</a>
+        <span class="project-link">Go CLI and library</span>
+        <span class="project-link">Custom resource migrations</span>
+      </div>
+    </div>
+
+    <p class="section-label fade-in" style="margin-top: 3rem;">Go libraries</p>
+
+    <div class="project-card fade-in">
       <div class="project-card-header">
         <span class="project-badge">Open Source Library · KEL <span data-repo="intentd/kel"></span></span>
       </div>
@@ -664,7 +742,8 @@
       <p>
         <strong>KEL</strong> provides functions that know Kubernetes, for Go templates
         and any engine that can call Go functions. It brings reusable reasoning about
-        live Kubernetes objects into one library, alongside general helpers for values
+        live Kubernetes objects into one library (health, rollouts, conditions, and the
+        spec side: probes, resources, images, selectors), alongside general helpers for values
         such as strings, numbers, time, and versions. Use the same functions in a
         controller, admission check, test assertion, CLI, or Inrun — without making
         KEL depend on Inrun.
@@ -697,67 +776,6 @@
       </div>
     </div>
 
-    <div class="project-card fade-in" style="margin-top: 2rem;">
-      <div class="project-card-header">
-        <span class="project-badge">Open Source Tool · KOME <span data-repo="intentd/kome"></span></span>
-      </div>
-      <h3>Kubernetes Object Migration Engine</h3>
-      <p>
-        <strong>KOME</strong> is Alembic for Kubernetes objects. Custom resources outlive
-        their schemas: a field gets renamed, a value becomes a structure, a kind moves.
-        KOME migrates the stored objects with <strong>up</strong>, undoes it with
-        <strong>down</strong>, and makes it final with <strong>clean</strong>, after rehearsing
-        every migration end to end in a throwaway cluster. The record lives on each
-        object, and a change another writer made is never overwritten.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/intentd/kome" class="project-link" target="_blank" rel="noopener">github.com/intentd/kome ↗</a>
-        <span class="project-link">Go CLI and library</span>
-        <span class="project-link">Custom resource migrations</span>
-      </div>
-    </div>
-
-    <div class="project-card fade-in" style="margin-top: 2rem;">
-      <div class="project-card-header">
-        <span class="project-badge">Open Source Tool · jig <span data-repo="intentd/jig"></span></span>
-      </div>
-      <h3>A Kubernetes environment you develop in, and prove</h3>
-      <p>
-        <strong>jig</strong> declares a Kubernetes environment and the checks that prove
-        it correct, in one YAML file: services written as in Docker Compose, data
-        services from the operators production uses, Helm charts and manifests.
-        jig up stands it up to develop in, with its ports on localhost;
-        <code>jig it</code> stands it up on a throwaway cluster, checks it and tears it
-        down; CI runs the same file and always gets a report. It started inside Inrun,
-        which runs its end-to-end tests with it.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/intentd/jig" class="project-link" target="_blank" rel="noopener">github.com/intentd/jig ↗</a>
-        <span class="project-link">Go CLI and library</span>
-        <span class="project-link">Develop, test and CI on Kubernetes</span>
-      </div>
-    </div>
-
-    <div class="project-card fade-in" style="margin-top: 2rem;">
-      <div class="project-card-header">
-        <span class="project-badge">Open Source Tool · once <span data-repo="intentd/once"></span></span>
-      </div>
-      <h3>Run it once, however many replicas start</h3>
-      <p>
-        Some work belongs to a release, not to each replica: a database migration,
-        seeding data, creating a bucket or a topic. <strong>once</strong> gives a
-        Deployment a step that runs once per release: every replica runs it on startup,
-        one does the work, the others wait for it, then they all start. It is an init
-        container and a Kubernetes Lease, so there is nothing to install and nothing
-        new to learn; a crashed or failed run is picked up by the next replica. It works
-        the same under Argo CD, Helm or plain kubectl, and jig proves it.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/intentd/once" class="project-link" target="_blank" rel="noopener">github.com/intentd/once ↗</a>
-        <span class="project-link">Go CLI</span>
-        <span class="project-link">Startup tasks, once per release</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -778,20 +796,6 @@
         <li>Built <strong>MLOps pipelines on AWS SageMaker</strong> to automate model lifecycle management.</li>
         <li>Architected multi-environment agentic workflows using <strong>AWS Strands and Bedrock</strong>.</li>
         <li>Tuned resource allocation and networking for optimised AI/NLP workloads across hybrid environments.</li>
-      </ul>
-    </div>
-
-    <div class="role fade-in">
-      <div class="role-header">
-        <span class="role-title">MLOps Engineer</span>
-        <span class="role-period">2025 · Consultant</span>
-      </div>
-      <div class="role-company">Kredete · United States</div>
-      <ul class="role-bullets">
-        <li>Designed a <strong>multi-tenant platform</strong> for rapidly deploying machine learning applications through configuration-driven templates.</li>
-        <li>Architected agentic workflows using the latest AWS Agentic platform — <strong>AgentCore</strong>.</li>
-        <li>Set up <strong>MLflow</strong> for the full ML lifecycle: manageable, traceable, and reproducible across all project phases.</li>
-        <li>Delivered a fully automated, production-ready, GitOps-driven Kubernetes environment aligned with <strong>SOC 2 and ISO 27001</strong> requirements.</li>
       </ul>
     </div>
 
@@ -852,12 +856,6 @@
       <div class="skill-tags">
         <span class="skill-tag primary">Kubernetes</span>
         <span class="skill-tag primary">Go</span>
-        <span class="skill-tag primary">Inrun</span>
-        <span class="skill-tag primary">KEL</span>
-        <span class="skill-tag primary">KOME</span>
-        <span class="skill-tag primary">kubewright</span>
-        <span class="skill-tag primary">jig</span>
-        <span class="skill-tag primary">once</span>
         <span class="skill-tag primary">Terraform</span>
         <span class="skill-tag primary">ArgoCD</span>
         <span class="skill-tag primary">GitHub Actions</span>
