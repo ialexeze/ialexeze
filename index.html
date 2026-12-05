@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Alex Eze — Platform Engineer & Creator of Inrun</title>
-<meta name="description" content="Alex Eze is a Platform Engineer and creator of Inrun, a runtime that separates Kubernetes reconciliation behaviour from the infrastructure that executes it." />
+<meta name="description" content="Alex Eze is a Platform Engineer and creator of Inrun, a runtime that separates Kubernetes reconciliation behaviour from the infrastructure that executes it, and of the intentd projects: jig, once, KOME, KEL and kubewright." />
 <link rel="icon" type="image/jpeg" href="images/profile.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -234,7 +234,7 @@
   }
 
   /* ── Inrun section ───────────────────────────────────── */
-  #inrun { background: var(--bg); }
+  #inrun, #projects { background: var(--bg); }
 
   .project-card {
     background: var(--violet-bg);
@@ -535,6 +535,7 @@
   <span class="nav-logo">aeze.inrun.dev</span>
   <ul class="nav-links">
     <li><a href="#inrun">Inrun</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -655,69 +656,20 @@
         <div class="cap-desc">Package and distribute behaviour through OCI, with artifact metadata and verification as part of the development and delivery workflow.</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="project-card fade-in" style="margin-top: 2rem;">
-      <div class="project-card-header">
-        <span class="project-badge">Open Source Library · KEL <span data-repo="intentd/kel"></span></span>
-      </div>
-      <h3>Kubernetes Expression Library</h3>
-      <p>
-        <strong>KEL</strong> provides functions that know Kubernetes, for Go templates
-        and any engine that can call Go functions. It brings reusable reasoning about
-        live Kubernetes objects into one library, alongside general helpers for values
-        such as strings, numbers, time, and versions. Use the same functions in a
-        controller, admission check, test assertion, CLI, or Inrun — without making
-        KEL depend on Inrun.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/intentd/kel" class="project-link" target="_blank" rel="noopener">github.com/intentd/kel ↗</a>
-        <span class="project-link">Go library</span>
-        <span class="project-link">Kubernetes-aware functions</span>
-      </div>
-    </div>
+<!-- ── More open source ────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label fade-in">More Open Source</p>
+    <h2 class="section-title fade-in">Tools and libraries</h2>
+    <p class="section-desc fade-in">
+      Each stands on its own, under <a href="https://github.com/intentd" target="_blank" rel="noopener">intentd</a>:
+      tools you run first, then the Go libraries Inrun is built with.
+    </p>
 
-    <div class="project-card fade-in" style="margin-top: 2rem;">
-      <div class="project-card-header">
-        <span class="project-badge">Open Source Library · kubewright <span data-repo="intentd/kubewright"></span></span>
-      </div>
-      <h3>kubewright</h3>
-      <p>
-        <strong>kubewright</strong> is the child-resource code every operator writes,
-        written once. It builds Kubernetes resources for an owner from plain Go specs,
-        sets the owner reference, and writes them with idempotent verbs that report
-        what happened, with named presets for the settings every team repeats:
-        resource sizes, probe timings, security contexts, rollout strategies. A
-        library, not a framework: no controller, no reconcile loop, and a delete
-        that leaves another owner's objects alone.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/intentd/kubewright" class="project-link" target="_blank" rel="noopener">github.com/intentd/kubewright ↗</a>
-        <span class="project-link">Go library</span>
-        <span class="project-link">Idempotent resource verbs</span>
-      </div>
-    </div>
-
-    <div class="project-card fade-in" style="margin-top: 2rem;">
-      <div class="project-card-header">
-        <span class="project-badge">Open Source Tool · KOME <span data-repo="intentd/kome"></span></span>
-      </div>
-      <h3>Kubernetes Object Migration Engine</h3>
-      <p>
-        <strong>KOME</strong> is Alembic for Kubernetes objects. Custom resources outlive
-        their schemas: a field gets renamed, a value becomes a structure, a kind moves.
-        KOME migrates the stored objects with <strong>up</strong>, undoes it with
-        <strong>down</strong>, and makes it final with <strong>clean</strong>, after rehearsing
-        every migration end to end in a throwaway cluster. The record lives on each
-        object, and a change another writer made is never overwritten.
-      </p>
-      <div class="project-links">
-        <a href="https://github.com/intentd/kome" class="project-link" target="_blank" rel="noopener">github.com/intentd/kome ↗</a>
-        <span class="project-link">Go CLI and library</span>
-        <span class="project-link">Custom resource migrations</span>
-      </div>
-    </div>
-
-    <div class="project-card fade-in" style="margin-top: 2rem;">
+    <div class="project-card fade-in">
       <div class="project-card-header">
         <span class="project-badge">Open Source Tool · jig <span data-repo="intentd/jig"></span></span>
       </div>
@@ -758,6 +710,70 @@
         <span class="project-link">Startup tasks, once per release</span>
       </div>
     </div>
+
+    <div class="project-card fade-in" style="margin-top: 2rem;">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Tool · KOME <span data-repo="intentd/kome"></span></span>
+      </div>
+      <h3>Kubernetes Object Migration Engine</h3>
+      <p>
+        <strong>KOME</strong> is Alembic for Kubernetes objects. Custom resources outlive
+        their schemas: a field gets renamed, a value becomes a structure, a kind moves.
+        KOME migrates the stored objects with <strong>up</strong>, undoes it with
+        <strong>down</strong>, and makes it final with <strong>clean</strong>, after rehearsing
+        every migration end to end in a throwaway cluster. The record lives on each
+        object, and a change another writer made is never overwritten.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/kome" class="project-link" target="_blank" rel="noopener">github.com/intentd/kome ↗</a>
+        <span class="project-link">Go CLI and library</span>
+        <span class="project-link">Custom resource migrations</span>
+      </div>
+    </div>
+
+    <p class="section-label fade-in" style="margin-top: 3rem;">Go libraries</p>
+
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Library · KEL <span data-repo="intentd/kel"></span></span>
+      </div>
+      <h3>Kubernetes Expression Library</h3>
+      <p>
+        <strong>KEL</strong> provides functions that know Kubernetes, for Go templates
+        and any engine that can call Go functions. It brings reusable reasoning about
+        live Kubernetes objects into one library, alongside general helpers for values
+        such as strings, numbers, time, and versions. Use the same functions in a
+        controller, admission check, test assertion, CLI, or Inrun — without making
+        KEL depend on Inrun.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/kel" class="project-link" target="_blank" rel="noopener">github.com/intentd/kel ↗</a>
+        <span class="project-link">Go library</span>
+        <span class="project-link">Kubernetes-aware functions</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in" style="margin-top: 2rem;">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Library · kubewright <span data-repo="intentd/kubewright"></span></span>
+      </div>
+      <h3>kubewright</h3>
+      <p>
+        <strong>kubewright</strong> is the child-resource code every operator writes,
+        written once. It builds Kubernetes resources for an owner from plain Go specs,
+        sets the owner reference, and writes them with idempotent verbs that report
+        what happened, with named presets for the settings every team repeats:
+        resource sizes, probe timings, security contexts, rollout strategies. A
+        library, not a framework: no controller, no reconcile loop, and a delete
+        that leaves another owner's objects alone.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/kubewright" class="project-link" target="_blank" rel="noopener">github.com/intentd/kubewright ↗</a>
+        <span class="project-link">Go library</span>
+        <span class="project-link">Idempotent resource verbs</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -778,20 +794,6 @@
         <li>Built <strong>MLOps pipelines on AWS SageMaker</strong> to automate model lifecycle management.</li>
         <li>Architected multi-environment agentic workflows using <strong>AWS Strands and Bedrock</strong>.</li>
         <li>Tuned resource allocation and networking for optimised AI/NLP workloads across hybrid environments.</li>
-      </ul>
-    </div>
-
-    <div class="role fade-in">
-      <div class="role-header">
-        <span class="role-title">MLOps Engineer</span>
-        <span class="role-period">2025 · Consultant</span>
-      </div>
-      <div class="role-company">Kredete · United States</div>
-      <ul class="role-bullets">
-        <li>Designed a <strong>multi-tenant platform</strong> for rapidly deploying machine learning applications through configuration-driven templates.</li>
-        <li>Architected agentic workflows using the latest AWS Agentic platform — <strong>AgentCore</strong>.</li>
-        <li>Set up <strong>MLflow</strong> for the full ML lifecycle: manageable, traceable, and reproducible across all project phases.</li>
-        <li>Delivered a fully automated, production-ready, GitOps-driven Kubernetes environment aligned with <strong>SOC 2 and ISO 27001</strong> requirements.</li>
       </ul>
     </div>
 
@@ -852,12 +854,6 @@
       <div class="skill-tags">
         <span class="skill-tag primary">Kubernetes</span>
         <span class="skill-tag primary">Go</span>
-        <span class="skill-tag primary">Inrun</span>
-        <span class="skill-tag primary">KEL</span>
-        <span class="skill-tag primary">KOME</span>
-        <span class="skill-tag primary">kubewright</span>
-        <span class="skill-tag primary">jig</span>
-        <span class="skill-tag primary">once</span>
         <span class="skill-tag primary">Terraform</span>
         <span class="skill-tag primary">ArgoCD</span>
         <span class="skill-tag primary">GitHub Actions</span>
