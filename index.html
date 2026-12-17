@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Alex Eze — Platform Engineer & Creator of Inrun</title>
-<meta name="description" content="Alex Eze is a Platform Engineer and creator of Inrun, which gives any kind the behaviour of an operator, built-in or yours, and of the intentd projects: jig, once, KOME, KEL and kubewright." />
+<title>Alex Eze — Platform Engineer & Open Source Creator</title>
+<meta name="description" content="Alex Eze is a Platform Engineer building open-source tools for Kubernetes and GitOps, including Inrun, waas, jig, once, KOME, KEL and kubewright." />
 <link rel="icon" type="image/jpeg" href="images/profile.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,18 +13,18 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:       #0c0c0f;
-    --surface:  #18181b;
-    --border:   #27272a;
-    --subtle:   #3f3f46;
-    --muted:    #71717a;
-    --body:     #a1a1aa;
-    --text:     #e4e4e7;
-    --white:    #fafafa;
-    --violet:   #a78bfa;
+    --bg: #0c0c0f;
+    --surface: #18181b;
+    --border: #27272a;
+    --subtle: #3f3f46;
+    --muted: #71717a;
+    --body: #a1a1aa;
+    --text: #e4e4e7;
+    --white: #fafafa;
+    --violet: #a78bfa;
     --violet-dim: #7c3aed;
     --violet-bg: #1a1025;
-    --green:    #4ade80;
+    --green: #4ade80;
     --mono: 'JetBrains Mono', monospace;
     --sans: 'Inter', system-ui, sans-serif;
   }
@@ -64,12 +64,7 @@
     font-weight: 500;
   }
 
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
   .nav-links a {
     font-size: 0.875rem;
     color: var(--muted);
@@ -93,7 +88,6 @@
 
   section:last-of-type { border-bottom: none; }
 
-  /* ── Hero ────────────────────────────────────────────── */
   #hero {
     padding-top: 10rem;
     padding-bottom: 7rem;
@@ -117,11 +111,6 @@
   }
 
   .hero-text { flex: 1; min-width: 0; }
-
-  @media (max-width: 480px) {
-    .hero-inner { flex-direction: column; gap: 1.5rem; }
-    .hero-avatar { width: 80px; height: 80px; }
-  }
 
   .terminal-line {
     display: inline-flex;
@@ -152,10 +141,7 @@
     line-height: 1.1;
     margin-bottom: 0.5rem;
   }
-
-  .hero-name span {
-    color: var(--violet);
-  }
+  .hero-name span { color: var(--violet); }
 
   .hero-title {
     font-family: var(--mono);
@@ -174,11 +160,7 @@
 
   .hero-bio strong { color: var(--text); font-weight: 500; }
 
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
   .btn {
     display: inline-flex;
@@ -204,7 +186,11 @@
     color: var(--text);
     border-color: var(--border);
   }
-  .btn-ghost:hover { border-color: var(--subtle); background: var(--surface); color: var(--white); }
+  .btn-ghost:hover {
+    border-color: var(--subtle);
+    background: var(--surface);
+    color: var(--white);
+  }
 
   /* ── Section headers ─────────────────────────────────── */
   .section-label {
@@ -279,11 +265,7 @@
 
   .project-card p strong { color: var(--text); font-weight: 500; }
 
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-  }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.625rem; }
 
   .project-link {
     font-family: var(--mono);
@@ -319,11 +301,7 @@
     display: block;
     margin-bottom: 0.2rem;
   }
-
-  .stat-label {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); }
 
   /* ── Capabilities ────────────────────────────────────── */
   .capability-grid {
@@ -340,31 +318,16 @@
     transition: border-color 0.15s;
   }
   .cap-card:hover { border-color: var(--subtle); }
-
-  .cap-icon {
-    font-size: 1.375rem;
-    margin-bottom: 0.75rem;
-    display: block;
-  }
-
+  .cap-icon { font-size: 1.375rem; margin-bottom: 0.75rem; display: block; }
   .cap-title {
     font-weight: 600;
     color: var(--text);
     margin-bottom: 0.5rem;
     font-size: 0.9375rem;
   }
+  .cap-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
 
-  .cap-desc {
-    font-size: 0.875rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* ── Experience ──────────────────────────────────────── */
-  .role {
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-  }
+  .role { padding: 2rem 0; border-bottom: 1px solid var(--border); }
   .role:last-child { border-bottom: none; }
 
   .role-header {
@@ -375,26 +338,14 @@
     gap: 0.5rem;
     margin-bottom: 0.5rem;
   }
-
-  .role-title {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--white);
-  }
-
+  .role-title { font-size: 1.0625rem; font-weight: 600; color: var(--white); }
   .role-period {
     font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
     white-space: nowrap;
   }
-
-  .role-company {
-    font-size: 0.9rem;
-    color: var(--violet);
-    margin-bottom: 1rem;
-  }
-
+  .role-company { font-size: 0.9rem; color: var(--violet); margin-bottom: 1rem; }
   .role-bullets {
     list-style: none;
     display: flex;
@@ -431,11 +382,7 @@
   }
   .more-link:hover { color: var(--violet); }
 
-  /* ── Skills ──────────────────────────────────────────── */
-  .skill-group {
-    margin-bottom: 2.5rem;
-  }
-
+  .skill-group { margin-bottom: 2.5rem; }
   .skill-group:last-child { margin-bottom: 0; }
 
   .skill-group-label {
@@ -447,13 +394,7 @@
     color: var(--muted);
     margin-bottom: 0.875rem;
   }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .skill-tag {
     font-family: var(--mono);
     font-size: 0.8rem;
@@ -512,6 +453,8 @@
   }
 
   @media (max-width: 480px) {
+    .hero-inner { flex-direction: column; gap: 1.5rem; }
+    .hero-avatar { width: 80px; height: 80px; }
     .nav-links { display: none; }
   }
 
@@ -522,10 +465,7 @@
       transform: translateY(16px);
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
   }
 </style>
 </head>
@@ -548,20 +488,14 @@
     <div class="terminal-line fade-in">
       <span class="terminal-prompt">$</span>
       <span class="terminal-cmd">inrun inspect</span>
-      <span class="terminal-flag">platform-database:v2.1.0</span>
+      <span class="terminal-flag">platform-database:v0.2.0</span>
     </div>
 
     <div class="hero-inner">
-      <img
-        src="images/profile.jpg"
-        alt="Alex Eze"
-        class="hero-avatar fade-in"
-      />
+      <img src="images/profile.jpg" alt="Alex Eze" class="hero-avatar fade-in" />
       <div class="hero-text">
-        <h1 class="hero-name fade-in">
-          Alex<span>.</span>Eze
-        </h1>
-        <p class="hero-title fade-in">// Platform Engineer · Creator of Inrun</p>
+        <h1 class="hero-name fade-in">Alex<span>.</span>Eze</h1>
+        <p class="hero-title fade-in">// Platform Engineer · Open Source Builder</p>
 
         <p class="hero-bio fade-in">
           I build infrastructure and platforms for Kubernetes-native teams —
@@ -572,7 +506,7 @@
 
         <div class="hero-links fade-in">
           <a href="#inrun" class="btn btn-primary">See Inrun</a>
-          <a href="https://github.com/intentd/inrun" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/intentd" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/alexeze/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
@@ -670,6 +604,37 @@
       tools you run first, then the Go libraries Inrun is built with.
     </p>
 
+    <!-- waas -->
+    <div class="project-card fade-in">
+      <div class="project-card-header">
+        <span class="project-badge">Open Source Tool · waas <span data-repo="intentd/waas"></span></span>
+      </div>
+      <h3>Software delivery for GitOps that actually lives in Git.</h3>
+      <p>
+        Most delivery systems use Git somewhere: to trigger a pipeline, store application
+        source, or receive an updated image reference. But the delivery process itself often
+        lives elsewhere, scattered across CI workflows, scripts, application repositories
+        or a separate deployment platform.
+      </p>
+      <p>
+        <strong>waas</strong> puts the delivery model in Git. The platform defines the service
+        catalog, build configuration, environments and delivery policy. Application
+        repositories only authorise delivery. waas plans and executes it in CI: building,
+        importing or promoting images, then recording the result in GitOps for Argo CD or
+        Flux to reconcile.
+      </p>
+      <p>
+        No waas server, database or cluster access. CI runs the process, but Git owns
+        its configuration, policy and delivery record.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/intentd/waas" class="project-link" target="_blank" rel="noopener">github.com/intentd/waas ↗</a>
+        <span class="project-link">Go CLI</span>
+        <span class="project-link">Git-native delivery</span>
+        <span class="project-link">Apache 2.0</span>
+      </div>
+    </div>
+
     <div class="project-card fade-in">
       <div class="project-card-header">
         <span class="project-badge">Open Source Tool · jig <span data-repo="intentd/jig"></span></span>
@@ -691,7 +656,7 @@
       </div>
     </div>
 
-    <div class="project-card fade-in" style="margin-top: 2rem;">
+    <div class="project-card fade-in">
       <div class="project-card-header">
         <span class="project-badge">Open Source Tool · once <span data-repo="intentd/once"></span></span>
       </div>
@@ -712,7 +677,7 @@
       </div>
     </div>
 
-    <div class="project-card fade-in" style="margin-top: 2rem;">
+    <div class="project-card fade-in">
       <div class="project-card-header">
         <span class="project-badge">Open Source Tool · KOME <span data-repo="intentd/kome"></span></span>
       </div>
@@ -755,7 +720,7 @@
       </div>
     </div>
 
-    <div class="project-card fade-in" style="margin-top: 2rem;">
+    <div class="project-card fade-in">
       <div class="project-card-header">
         <span class="project-badge">Open Source Library · kubewright <span data-repo="intentd/kubewright"></span></span>
       </div>
@@ -775,7 +740,6 @@
         <span class="project-link">Idempotent resource verbs</span>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -924,20 +888,20 @@
     <p class="section-label fade-in">Contact</p>
     <h2 class="section-title fade-in">Get in touch</h2>
     <p class="section-desc fade-in" style="margin: 0 auto 1.5rem; text-align: center;">
-      Open to platform engineering roles and collaborations around Kubernetes infrastructure and Inrun.
+      Open to platform engineering roles and collaborations around Kubernetes, GitOps and open-source infrastructure tools.
     </p>
     <a href="mailto:ialexeze@gmail.com" class="contact-email fade-in">ialexeze@gmail.com</a>
     <div class="contact-links fade-in">
       <a href="https://www.linkedin.com/in/alexeze/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/intentd/inrun" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/intentd/inrun" class="btn btn-primary" target="_blank" rel="noopener">Explore Inrun ↗</a>
+      <a href="https://github.com/intentd" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/intentd" class="btn btn-primary" target="_blank" rel="noopener">Explore Projects ↗</a>
     </div>
   </div>
 </section>
 
 <footer>
   <p>Alex Eze · London, UK ·
-    <a href="https://github.com/intentd/inrun" target="_blank" rel="noopener">github.com/intentd/inrun</a>
+    <a href="https://github.com/intentd" target="_blank" rel="noopener">github.com/intentd</a>
     · Built with care, deployed on Cloudflare Pages
   </p>
 </footer>
